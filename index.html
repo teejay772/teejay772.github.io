@@ -41,18 +41,48 @@ h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;t
 .margins blockquote{margin:0}
 .margins blockquote p{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.45}
 
+/* page = text column + a side column of links that stays in view while scrolling */
+.page{max-width:904px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,640px);gap:64px;align-items:start}
+.side{position:sticky;top:72px}
+.side .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px}
 /* links out: the work lives on the CV and quant-notes */
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.links a{font-family:var(--mono);font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px}
-.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links{display:flex;flex-direction:column}
+.links a{font-family:var(--mono);font-size:14px;text-decoration:none;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.links a::after{content:"→";color:var(--muted)}
+.links a:hover{color:var(--accent)}
+.links a:hover::after{color:var(--accent)}
 
 .foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
 
-@media (max-width:640px){body{padding-top:44px;font-size:17px}.wrap{gap:44px}}
-@media print{body{padding:0;background:#fff}.links a{border:0;padding:0;background:none;color:inherit}}
+/* narrower screens: the links move to the top of the page as a row of pills */
+@media (max-width:960px){
+  .page{grid-template-columns:minmax(0,640px);gap:40px;justify-content:center}
+  .side{position:static}
+  .side .label{display:none}
+  .links{flex-direction:row;flex-wrap:wrap;gap:8px}
+  .links a{font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px}
+  .links a::after{content:none}
+  .links a:hover{border-color:var(--accent)}
+}
+@media (max-width:640px){body{padding-top:32px;font-size:17px}.wrap{gap:44px}}
+@media print{body{padding:0;background:#fff}.page{display:block}.side{display:none}}
 </style>
 </head>
 <body>
+<div class="page">
+
+<aside class="side">
+  <p class="label">Elsewhere</p>
+  <nav class="links" aria-label="Links">
+    <a href="cv.html">CV</a>
+    <a href="https://teejay772.github.io/quant-notes/">Trading notes</a>
+    <a href="https://theabyssos.com">Writing</a>
+    <a href="https://github.com/teejay772">GitHub</a>
+    <a href="https://www.linkedin.com/in/nimasha-thejani">LinkedIn</a>
+    <a href="mailto:thejanieganegoda@gmail.com">Email</a>
+  </nav>
+</aside>
+
 <div class="wrap">
 
   <blockquote class="epigraph">
@@ -84,20 +114,12 @@ h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;t
     </blockquote>
   </section>
 
-  <nav class="links" aria-label="Links">
-    <a href="cv.html">CV</a>
-    <a href="https://teejay772.github.io/quant-notes/">Trading notes</a>
-    <a href="https://theabyssos.com">Writing</a>
-    <a href="https://github.com/teejay772">GitHub</a>
-    <a href="https://www.linkedin.com/in/nimasha-thejani">LinkedIn</a>
-    <a href="mailto:thejanieganegoda@gmail.com">Email</a>
-  </nav>
-
   <div class="foot">
     <span><a href="mailto:thejanieganegoda@gmail.com">thejanieganegoda@gmail.com</a></span>
     <span>Updated December 2026</span>
   </div>
 
+</div>
 </div>
 </body>
 </html>
