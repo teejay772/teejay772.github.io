@@ -28,6 +28,10 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 .epigraph footer,.margins footer{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
 .epigraph cite,.margins cite{font-style:italic}
 
+/* the pixel cat (cat.js): snug between the quote and "Dubai, UAE" */
+.tbcat{margin:-28px 0 -40px}
+@media print{.tbcat{display:none}}
+
 /* who I am */
 header{display:flex;flex-direction:column;gap:14px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
@@ -89,6 +93,8 @@ h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;t
     <p>“…nothing is worth doing except what the world says is impossible.”</p>
     <footer>Oscar Wilde, <cite>Lecture to Art Students</cite>, 1883</footer>
   </blockquote>
+
+  <div class="tbcat"></div>
 
   <header>
     <p class="eyebrow">Dubai, UAE</p>
