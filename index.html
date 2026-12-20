@@ -63,8 +63,8 @@ h2::after{content:"";display:block;width:44px;height:2px;background:var(--accent
 /* about */
 .epigraph{margin:0 auto 36px;max-width:34ch;text-align:center}
 .epigraph p{font-family:var(--display);font-style:italic;font-size:clamp(20px,2.8vw,24px);line-height:1.4}
-.epigraph footer,.quotes footer{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
-.epigraph cite,.quotes cite{font-style:italic}
+.epigraph footer{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.epigraph cite{font-style:italic}
 .about{display:flex;flex-direction:column;gap:20px;color:var(--muted);text-align:center}
 
 /* work */
@@ -83,11 +83,6 @@ h2::after{content:"";display:block;width:44px;height:2px;background:var(--accent
 .schools b{font-family:var(--display);font-weight:600;font-size:20px;display:block}
 .schools .where{font-size:15.5px}
 .schools .when{display:block;margin-top:4px}
-
-/* quotes */
-.quotes{display:flex;flex-direction:column;gap:34px;text-align:center}
-.quotes blockquote{margin:0}
-.quotes p{font-family:var(--display);font-style:italic;font-size:21px;line-height:1.45}
 
 /* contact */
 .contact{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}
@@ -109,7 +104,6 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
   section{padding:56px 20px}
   .job-head{flex-direction:column;gap:2px}
 }
-@media (max-width:420px){.bar nav a.opt{display:none}}
 @media print{#molecules,.bar,.tbcat{display:none}.hero{min-height:0}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -124,7 +118,6 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#education">Education</a>
-      <a class="opt" href="#quotes">Quotes</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -222,19 +215,6 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
     </div>
   </section>
 
-  <section id="quotes" class="reveal" aria-labelledby="h-quotes">
-    <h2 id="h-quotes">In the margins</h2>
-    <div class="quotes">
-      <blockquote>
-        <p>“Most people are other people. Their thoughts are some one else’s opinions, their lives a mimicry, their passions a quotation.”</p>
-        <footer>Oscar Wilde, <cite>De Profundis</cite>, 1897</footer>
-      </blockquote>
-      <blockquote>
-        <p>“I have always been of the opinion that consistency is the last refuge of the unimaginative.”</p>
-        <footer>Oscar Wilde, <cite>The Relation of Dress to Art</cite>, 1885</footer>
-      </blockquote>
-    </div>
-  </section>
 
   <section id="contact" class="reveal" aria-label="Contact">
     <div class="contact">
