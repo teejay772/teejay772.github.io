@@ -84,6 +84,17 @@ h2::after{content:"";display:block;width:44px;height:2px;background:var(--accent
 .schools .where{font-size:15.5px}
 .schools .when{display:block;margin-top:4px}
 
+/* projects: three groups, each a list of name + one line */
+.group{margin-bottom:40px}
+.group h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pname{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;align-self:start}
+a.pname{color:var(--accent)}
+a.pname::after{content:" ↗";font-size:12px}
+.proj p{color:var(--muted);font-size:15.5px}
+.tag{display:inline-block;margin-top:4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.more{text-align:center;color:var(--muted)}
+
 /* contact */
 .contact{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}
 .contact .mail{font-size:19px}
@@ -103,6 +114,7 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
   .mono{width:120px;height:120px;font-size:48px}
   section{padding:56px 20px}
   .job-head{flex-direction:column;gap:2px}
+  .proj{grid-template-columns:1fr}
 }
 @media print{#molecules,.bar,.tbcat{display:none}.hero{min-height:0}.js .reveal{opacity:1;transform:none}}
 </style>
@@ -118,6 +130,7 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -148,9 +161,9 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
       <footer>Oscar Wilde, <cite>Lecture to Art Students</cite>, 1883</footer>
     </blockquote>
     <div class="about">
-      <p>Honestly, I’m still finding out. What I do know is that I want to <b>learn everything, try everything and understand everything</b>. None of where I’ve been was planned. One thing led to the next, and I followed.</p>
-      <p>When I start something, I don’t stop at the surface. I go <b>deep, then deeper</b>, until I’ve found everything there is to find about it. I don’t know another way to do things.</p>
-      <p>If I didn’t have to prove myself to anyone, I’d be working somewhere that saves <b>endangered animals</b>, or helping people out of <b>generational poverty</b>. That’s still the work I’d choose.</p>
+      <p>Honestly, I’m still finding out. What I do know is that I want to learn everything, try everything and understand everything. None of where I’ve been was planned. One thing led to the next, and I followed.</p>
+      <p>When I start something, I don’t stop at the surface. I go deep, then deeper, until I’ve found everything there is to find about it. I don’t know another way to do things.</p>
+      <p>If I didn’t have to prove myself to anyone, I’d be working somewhere that saves endangered animals, or helping people out of generational poverty. That’s still the work I’d choose.</p>
     </div>
   </section>
 
@@ -216,6 +229,60 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
   </section>
 
 
+  <section id="projects" class="reveal" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+
+    <div class="group">
+      <h3>Quant</h3>
+      <div class="proj">
+        <a class="pname" href="https://teejay772.github.io/quant-notes/">quant-notes</a>
+        <p>Research notes on two long/short models for gold and bitcoin: momentum, EWMA volatility, backtesting and Sharpe ratio estimation.</p>
+      </div>
+      <div class="proj">
+        <span class="pname">xau-btc-models <span class="tag">private for now</span></span>
+        <p>The research code behind the notes: data pipeline, backtester with costs and carry, 350 tests, a log of every trial and two paper-trading jobs.</p>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Chemistry</h3>
+      <div class="proj">
+        <a class="pname" href="https://teejay772.github.io/Computational-Elucidation-of-the-Non-De-Mayo-Photochemical-Pathway/">non-de-mayo-pathway</a>
+        <p>Slides: the mechanism of a photochemical reaction that departs from the De Mayo pathway, with transition states and TD-DFT set beside experiment.</p>
+      </div>
+      <div class="proj">
+        <a class="pname" href="https://teejay772.github.io/Ketone-based-hydrazones/">ketone-based-hydrazones</a>
+        <p>Slides: Z/E isomerisation barriers and half-lives of four hydrazones at M06-2X/6-311++G(d,p).</p>
+      </div>
+      <div class="proj">
+        <span class="pname">palbox <span class="tag">private for now</span></span>
+        <p>Excited-state study of PALBOX, a cyclobutane diazirine photoaffinity tag, from the literature to the computational workflow.</p>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Games and other things</h3>
+      <div class="proj">
+        <a class="pname" href="https://teejay772.github.io/daily-ten/">daily-ten</a>
+        <p>A daily trivia game for two players on one screen: ten questions a day across fourteen themes, from Dante to the gods of Olympus.</p>
+      </div>
+      <div class="proj">
+        <span class="pname">touch-bar-cat <span class="tag">private for now</span></span>
+        <p>A chonky pixel cat for the MacBook Pro Touch Bar that grooms, naps and purrs. It is also the cat on this page.</p>
+      </div>
+      <div class="proj">
+        <a class="pname" href="https://teejay772.github.io/nursery-journal/">nursery-journal</a>
+        <p>A Home Screen web app for logging nursery activities and planning the week.</p>
+      </div>
+      <div class="proj">
+        <span class="pname">cs50p-problem-sets <span class="tag">private for now</span></span>
+        <p>Solutions and notes for Harvard's CS50 Introduction to Programming with Python.</p>
+      </div>
+    </div>
+
+    <p class="more">More on <a href="https://github.com/teejay772">github.com/teejay772</a></p>
+  </section>
+
   <section id="contact" class="reveal" aria-label="Contact">
     <div class="contact">
       <a class="mail" href="mailto:thejanieganegoda@gmail.com">thejanieganegoda@gmail.com</a>
@@ -245,5 +312,6 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
 </script>
 <script src="molecules.js" defer></script>
 <script src="cat.js" defer></script>
+<script src="chat.js" defer></script>
 </body>
 </html>
