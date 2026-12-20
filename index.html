@@ -12,124 +12,260 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /* Same tokens as quant-notes and the CV, so the pages still read as one site. */
-:root{--bg:#F7F5EF;--panel:#FFFFFF;--ink:#1E2430;--muted:#5C6473;--line:#D9D5CB;--accent:#1F6F8B;--accent-soft:#D8E9EF;
+:root{--bg:#F7F5EF;--bar:rgba(247,245,239,.86);--panel:#FFFFFF;--ink:#1E2430;--muted:#5C6473;--line:#D9D5CB;--accent:#1F6F8B;--accent-soft:#D8E9EF;
   --display:'Fraunces',Georgia,serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#12161C;--panel:#1A2029;--ink:#E9E6DF;--muted:#A3AAB6;--line:#2E3540;--accent:#6FB8D1;--accent-soft:#1E3440;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#12161C;--bar:rgba(18,22,28,.86);--panel:#1A2029;--ink:#E9E6DF;--muted:#A3AAB6;--line:#2E3540;--accent:#6FB8D1;--accent-soft:#1E3440;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;padding:72px 20px 80px}
-.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7}
 p{margin:0}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+b{font-weight:700;color:var(--ink)}
 
-/* the epigraph */
-.epigraph{margin:0;padding-left:20px;border-left:2px solid var(--accent)}
-.epigraph p{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.35;text-wrap:balance}
-.epigraph footer,.margins footer{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
-.epigraph cite,.margins cite{font-style:italic}
+/* drifting atoms and bonds behind everything (molecules.js) */
+#molecules{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  /* keep the text column clear: the molecules fade out behind the reading area */
+  --m:linear-gradient(to right,#000 0,#000 calc(50% - 470px),transparent calc(50% - 330px),transparent calc(50% + 330px),#000 calc(50% + 470px));
+  -webkit-mask-image:var(--m);mask-image:var(--m)}
+.bar,main,footer{position:relative;z-index:1}
 
-/* the pixel cat (cat.js): snug between the quote and "Dubai, UAE" */
-.tbcat{margin:-28px 0 -40px}
-@media print{.tbcat{display:none}}
+/* the top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:960px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar .name{font-family:var(--display);font-weight:600;font-size:20px;color:var(--ink);text-decoration:none}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--mono);font-size:13px}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--accent)}
 
-/* who I am */
-header{display:flex;flex-direction:column;gap:14px}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,6vw,50px);line-height:1.08;margin:0;text-wrap:balance}
-.lede{font-family:var(--display);font-weight:500;font-size:clamp(21px,3vw,25px);line-height:1.35;color:var(--muted)}
-.about{display:flex;flex-direction:column;gap:22px;max-width:60ch}
+/* the first screen */
+.hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 64px;gap:18px}
+.mono{width:150px;height:150px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:60px;letter-spacing:-.01em;box-shadow:0 0 0 8px var(--accent-soft)}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:12px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0}
+.lede{font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,24px);line-height:1.35;color:var(--muted);text-wrap:balance}
+.hero-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.hero-links a{font-family:var(--mono);font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 15px}
+.hero-links a:hover{border-color:var(--accent);color:var(--accent)}
+.hero-links a.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.hero-links a.primary:hover{color:var(--bg);opacity:.9}
+.tbcat{width:100%;max-width:420px}
 
-/* the other two quotes, set like notes in a book's margin */
-.margins{display:flex;flex-direction:column;gap:22px}
-h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.margins blockquote{margin:0}
-.margins blockquote p{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.45}
+/* sections: centred heading with a short rule, one narrow column */
+section{max-width:720px;margin:0 auto;padding:72px 24px}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,36px);line-height:1.15;text-align:center;margin:0 0 40px}
+h2::after{content:"";display:block;width:44px;height:2px;background:var(--accent);margin:16px auto 0;border-radius:2px}
 
-/* page = text column + a side column of links that stays in view while scrolling */
-.page{max-width:904px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,640px);gap:64px;align-items:start}
-.side{position:sticky;top:72px}
-.side .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px}
-/* links out: the work lives on the CV and quant-notes */
-.links{display:flex;flex-direction:column}
-.links a{font-family:var(--mono);font-size:14px;text-decoration:none;color:var(--ink);padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
-.links a::after{content:"→";color:var(--muted)}
-.links a:hover{color:var(--accent)}
-.links a:hover::after{color:var(--accent)}
+/* about */
+.epigraph{margin:0 auto 36px;max-width:34ch;text-align:center}
+.epigraph p{font-family:var(--display);font-style:italic;font-size:clamp(20px,2.8vw,24px);line-height:1.4}
+.epigraph footer,.quotes footer{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.epigraph cite,.quotes cite{font-style:italic}
+.about{display:flex;flex-direction:column;gap:20px;color:var(--muted);text-align:center}
 
-.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+/* work */
+.job{padding:26px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.job-head b{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.3}
+.when{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
+.where{color:var(--muted);font-size:15px;margin-top:2px}
+.job ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}
+.job li{margin-bottom:5px}
+.job li::marker{color:var(--accent)}
 
-/* narrower screens: the links move to the top of the page as a row of pills */
-@media (max-width:960px){
-  .page{grid-template-columns:minmax(0,640px);gap:40px;justify-content:center}
-  .side{position:static}
-  .side .label{display:none}
-  .links{flex-direction:row;flex-wrap:wrap;gap:8px}
-  .links a{font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px}
-  .links a::after{content:none}
-  .links a:hover{border-color:var(--accent)}
+/* education */
+.schools{display:flex;flex-direction:column;gap:30px;text-align:center}
+.schools b{font-family:var(--display);font-weight:600;font-size:20px;display:block}
+.schools .where{font-size:15.5px}
+.schools .when{display:block;margin-top:4px}
+
+/* quotes */
+.quotes{display:flex;flex-direction:column;gap:34px;text-align:center}
+.quotes blockquote{margin:0}
+.quotes p{font-family:var(--display);font-style:italic;font-size:21px;line-height:1.45}
+
+/* contact */
+.contact{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}
+.contact .mail{font-size:19px}
+.contact .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-family:var(--mono);font-size:14px}
+footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);padding:12px 24px 40px}
+
+/* fade sections in as they scroll into view; without JavaScript they simply show */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .bar-in{padding:12px 18px}
+  .bar nav{gap:4px 14px;font-size:12px}
+  .bar .name{font-size:18px}
+  .mono{width:120px;height:120px;font-size:48px}
+  section{padding:56px 20px}
+  .job-head{flex-direction:column;gap:2px}
 }
-@media (max-width:640px){body{padding-top:32px;font-size:17px}.wrap{gap:44px}}
-@media print{body{padding:0;background:#fff}.page{display:block}.side{display:none}}
+@media (max-width:420px){.bar nav a.opt{display:none}}
+@media print{#molecules,.bar,.tbcat{display:none}.hero{min-height:0}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="page">
 
-<aside class="side">
-  <p class="label">Elsewhere</p>
-  <nav class="links" aria-label="Links">
-    <a href="cv.html">CV</a>
-    <a href="https://teejay772.github.io/quant-notes/">Trading notes</a>
-    <a href="https://theabyssos.com">Writing</a>
-    <a href="https://github.com/teejay772">GitHub</a>
-    <a href="https://www.linkedin.com/in/nimasha-thejani">LinkedIn</a>
-    <a href="mailto:thejanieganegoda@gmail.com">Email</a>
-  </nav>
-</aside>
+<canvas id="molecules" aria-hidden="true"></canvas>
 
-<div class="wrap">
+<header class="bar">
+  <div class="bar-in">
+    <a class="name" href="#top">TJ</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a class="opt" href="#quotes">Quotes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <blockquote class="epigraph">
-    <p>“…nothing is worth doing except what the world says is impossible.”</p>
-    <footer>Oscar Wilde, <cite>Lecture to Art Students</cite>, 1883</footer>
-  </blockquote>
+<main>
 
-  <div class="tbcat"></div>
-
-  <header>
+  <div class="hero" id="top">
+    <div class="mono" aria-hidden="true">TJ</div>
     <p class="eyebrow">Dubai, UAE</p>
     <h1>You can call me TJ.</h1>
     <p class="lede">Who am I when the work is taken away?</p>
-  </header>
-
-  <div class="about">
-    <p>Honestly, I’m still finding out. What I do know is that I want to learn everything, try everything and understand everything. None of where I’ve been was planned. One thing led to the next, and I followed.</p>
-    <p>When I start something, I don’t stop at the surface. I go deep, then deeper, until I’ve found everything there is to find about it. I don’t know another way to do things.</p>
-    <p>If I didn’t have to prove myself to anyone, I’d be working somewhere that saves endangered animals, or helping people out of generational poverty. That’s still the work I’d choose.</p>
+    <nav class="hero-links" aria-label="Links">
+      <a class="primary" href="cv.html">My CV</a>
+      <a href="https://teejay772.github.io/quant-notes/">Trading notes</a>
+      <a href="https://theabyssos.com">Writing</a>
+      <a href="https://github.com/teejay772">GitHub</a>
+      <a href="https://www.linkedin.com/in/nimasha-thejani">LinkedIn</a>
+      <a href="mailto:thejanieganegoda@gmail.com">Email</a>
+    </nav>
+    <div class="tbcat"></div>
   </div>
 
-  <section class="margins" aria-labelledby="h-margins">
-    <h2 id="h-margins">In the margins</h2>
-    <blockquote>
-      <p>“Most people are other people. Their thoughts are some one else’s opinions, their lives a mimicry, their passions a quotation.”</p>
-      <footer>Oscar Wilde, <cite>De Profundis</cite>, 1897</footer>
+  <section id="about" class="reveal" aria-labelledby="h-about">
+    <h2 id="h-about">A little about me</h2>
+    <blockquote class="epigraph">
+      <p>“…nothing is worth doing except what the world says is impossible.”</p>
+      <footer>Oscar Wilde, <cite>Lecture to Art Students</cite>, 1883</footer>
     </blockquote>
-    <blockquote>
-      <p>“I have always been of the opinion that consistency is the last refuge of the unimaginative.”</p>
-      <footer>Oscar Wilde, <cite>The Relation of Dress to Art</cite>, 1885</footer>
-    </blockquote>
+    <div class="about">
+      <p>Honestly, I’m still finding out. What I do know is that I want to <b>learn everything, try everything and understand everything</b>. None of where I’ve been was planned. One thing led to the next, and I followed.</p>
+      <p>When I start something, I don’t stop at the surface. I go <b>deep, then deeper</b>, until I’ve found everything there is to find about it. I don’t know another way to do things.</p>
+      <p>If I didn’t have to prove myself to anyone, I’d be working somewhere that saves <b>endangered animals</b>, or helping people out of <b>generational poverty</b>. That’s still the work I’d choose.</p>
+    </div>
   </section>
 
-  <div class="foot">
-    <span><a href="mailto:thejanieganegoda@gmail.com">thejanieganegoda@gmail.com</a></span>
-    <span>Updated December 2026</span>
-  </div>
+  <section id="work" class="reveal" aria-labelledby="h-work">
+    <h2 id="h-work">Work</h2>
+    <div class="jobs">
+      <div class="job">
+        <div class="job-head"><b>Systematic trading research</b><span class="when">Oct 2026 – Present</span></div>
+        <p class="where">Independent project · long/short trend models on gold and bitcoin · <a href="https://teejay772.github.io/quant-notes/">notes</a></p>
+        <ul>
+          <li>Built a daily backtester with transaction costs, carry and a one-bar signal delay, so signals use only past data; 350 automated tests.</li>
+          <li>Logged each hypothesis and exact rule before running it: 69 trials tested, failures kept.</li>
+          <li>Pre-registered walk-forward test over six one-year out-of-sample windows: net Sharpe 0.87 (bitcoin) and 0.46 (gold), both below the 1.19 expected from the best of 69 trials by luck alone.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><b>Assistant Research Scientist, Computational Photochemistry</b><span class="when">Apr 2025 – Dec 2025</span></div>
+        <p class="where">Northeastern University, Lopez Lab · Boston, MA</p>
+        <ul>
+          <li>Built and validated quantum chemical models (CASSCF, XMS-CASPT2, TD-DFT) of excited-state reaction pathways; reported results to experimental collaborators at Dartmouth College and Fort Lewis College.</li>
+          <li>Wrote automated Python pipelines to process and quality-check large sets of calculation output.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><b>Assistant Research Scientist, Structural Bioinformatics</b><span class="when">Jan 2025 – Apr 2025</span></div>
+        <p class="where">Northeastern University, Santos Lab · Boston, MA</p>
+        <ul>
+          <li>Built a consensus structural model of a bacterial protein (BamA) from 100 sequences across 37 species, ran protein–protein docking at scale and benchmarked it against a known inhibitor.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><b>Computational Research Scientist, Computational Astrochemistry</b><span class="when">Jan 2022 – Apr 2024</span></div>
+        <p class="where">University of Colombo · Sri Lanka</p>
+        <ul>
+          <li>Modelled competing reaction pathways with DFT and calculated rate constants with quantum tunnelling corrections.</li>
+          <li>Validated the predictions against laboratory measurements with the group of Prof. Naoki Watanabe (Hokkaido University).</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><b>Associate Operational Analyst</b><span class="when">May 2023 – Dec 2023</span></div>
+        <p class="where">SYNERGEN Health · Colombo, Sri Lanka</p>
+        <ul>
+          <li>Managed and checked transaction data for several client accounts and traced the root causes of data discrepancies.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-</div>
-</div>
+  <section id="education" class="reveal" aria-labelledby="h-education">
+    <h2 id="h-education">Education</h2>
+    <div class="schools">
+      <div>
+        <b>Northeastern University</b>
+        <p class="where">MS, Chemistry · Boston, MA · GPA 3.96 / 4.00</p>
+        <span class="when">Jul 2024 – Dec 2025</span>
+      </div>
+      <div>
+        <b>University of Colombo</b>
+        <p class="where">BSc (Hons), Computational Chemistry · Sri Lanka</p>
+        <span class="when">Jan 2019 – Jul 2023</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="quotes" class="reveal" aria-labelledby="h-quotes">
+    <h2 id="h-quotes">In the margins</h2>
+    <div class="quotes">
+      <blockquote>
+        <p>“Most people are other people. Their thoughts are some one else’s opinions, their lives a mimicry, their passions a quotation.”</p>
+        <footer>Oscar Wilde, <cite>De Profundis</cite>, 1897</footer>
+      </blockquote>
+      <blockquote>
+        <p>“I have always been of the opinion that consistency is the last refuge of the unimaginative.”</p>
+        <footer>Oscar Wilde, <cite>The Relation of Dress to Art</cite>, 1885</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal" aria-labelledby="h-contact">
+    <h2 id="h-contact">Say hello</h2>
+    <div class="contact">
+      <p>Want to work together, talk about markets or molecules, or recommend a book?</p>
+      <a class="mail" href="mailto:thejanieganegoda@gmail.com">thejanieganegoda@gmail.com</a>
+      <p class="row">
+        <a href="https://www.linkedin.com/in/nimasha-thejani">LinkedIn</a>
+        <a href="https://github.com/teejay772">GitHub</a>
+        <a href="https://theabyssos.com">The Abyss</a>
+        <a href="cv.html">My CV</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>Updated December 2026</footer>
+
+<script>
+// Fade each section in the first time it scrolls into view.
+(() => {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+<script src="molecules.js" defer></script>
 <script src="cat.js" defer></script>
 </body>
 </html>
