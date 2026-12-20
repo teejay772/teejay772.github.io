@@ -95,6 +95,18 @@ a.pname::after{content:" ↗";font-size:12px}
 .tag{display:inline-block;margin-top:4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .more{text-align:center;color:var(--muted)}
 
+/* writing: one card for The Abyss */
+.abyss{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;align-items:start;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.abyss:hover{border-color:var(--accent);transform:translateY(-2px)}
+.abyss img{border-radius:50%;display:block}
+.abyss .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.abyss b{display:block;font-family:var(--display);font-weight:600;font-size:26px;line-height:1.2;margin:2px 0 8px}
+.abyss p{color:var(--muted);font-size:16px}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.topics span{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 11px}
+.read{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+.abyss:hover .read{text-decoration:underline;text-underline-offset:3px}
+
 /* contact */
 .contact{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}
 .contact .mail{font-size:19px}
@@ -109,12 +121,16 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
 @media (max-width:640px){
   body{font-size:16.5px}
   .bar-in{padding:12px 18px}
-  .bar nav{gap:4px 14px;font-size:12px}
+  .bar nav{gap:14px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;min-width:0;
+    -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent);padding-right:18px}
+  .bar nav::-webkit-scrollbar{display:none}
   .bar .name{font-size:18px}
   .mono{width:120px;height:120px;font-size:48px}
   section{padding:56px 20px}
   .job-head{flex-direction:column;gap:2px}
   .proj{grid-template-columns:1fr}
+  .abyss{grid-template-columns:1fr;gap:14px;padding:20px}
+  .abyss img{width:64px;height:64px}
 }
 @media print{#molecules,.bar,.tbcat{display:none}.hero{min-height:0}.js .reveal{opacity:1;transform:none}}
 </style>
@@ -131,6 +147,7 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
       <a href="#work">Work</a>
       <a href="#education">Education</a>
       <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -274,6 +291,20 @@ footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mute
     </div>
 
     <p class="more">More on <a href="https://github.com/teejay772">github.com/teejay772</a></p>
+  </section>
+
+  <section id="writing" class="reveal" aria-labelledby="h-writing">
+    <h2 id="h-writing">Writing</h2>
+    <a class="abyss" href="https://theabyssos.com">
+      <img src="assets/abyss.png" width="88" height="88" alt="The Abyss logo: a wave over the deep sea">
+      <div>
+        <span class="kicker">2026 – Present · theabyssos.com</span>
+        <b>The Abyss</b>
+        <p>A science journal for everyone. I take a claim that is everywhere online, read the studies behind it, and write up what the evidence actually shows, with the sources and figures to check it.</p>
+        <span class="topics" aria-label="Topics so far"><span>Peptides</span><span>Creatine</span><span>Skincare</span><span>Ultra-processed food</span></span>
+        <span class="read">Read The Abyss ↗</span>
+      </div>
+    </a>
   </section>
 
   <section id="contact" class="reveal" aria-label="Contact">
